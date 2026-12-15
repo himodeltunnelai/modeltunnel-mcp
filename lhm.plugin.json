@@ -1,0 +1,94 @@
+{
+  "description": "One API key for Claude, GPT, Gemini, DeepSeek, GLM and Qwen. Chat and check usage via MCP.",
+  "identifier": "modeltunnel",
+  "name": "ModelTunnel",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "chat",
+      "title": "Ask a ModelTunnel model",
+      "description": "Send a prompt to any ModelTunnel model (DeepSeek, GLM, Kimi, Qwen, MiniMax, MiMo, Claude, GPT, Gemini…) and get its reply. Use \"auto\" to let ModelTunnel pick. Billed per token to the API key's balance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The user message"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model ID from list_models, or \"auto\"",
+            "default": "auto"
+          },
+          "system": {
+            "type": "string",
+            "description": "Optional system prompt"
+          },
+          "max_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32000
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "prompt"
+        ]
+      }
+    },
+    {
+      "name": "list_models",
+      "title": "List models",
+      "description": "List available ModelTunnel models with provider, context window, capabilities and price per 1M tokens (USD).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string",
+            "description": "Filter by provider, e.g. DeepSeek"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_balance",
+      "title": "Get balance",
+      "description": "Current account balance (USD) and subscription plan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_usage",
+      "title": "Get usage",
+      "description": "Spend and tokens per model over the last N days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "default": 7
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ],
+  "version": "1.0.0"
+}
